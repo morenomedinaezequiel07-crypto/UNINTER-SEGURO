@@ -21,16 +21,16 @@
     --radio: 14px;
 }
 
-/* 1. BASE */
+/* 1. CONFIGURACIÓN GENERAL */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    scroll-behavior: smooth;
 }
 
 html {
+    scroll-behavior: smooth;
     scroll-padding-top: 155px;
 }
 
@@ -50,10 +50,11 @@ img {
 
 a {
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
-button,
-a {
+button {
+    font-family: inherit;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -66,7 +67,7 @@ a {
     padding: 88px 0;
 }
 
-/* 2. ENCABEZADO Y MENÚ */
+/* 2. ENCABEZADO Y NAVEGACIÓN */
 
 .encabezado {
     position: sticky;
@@ -122,7 +123,7 @@ a {
     font-size: 11.5px;
     font-weight: 700;
     white-space: nowrap;
-    transition: color .25s ease, background .25s ease, transform .25s ease;
+    transition: all .25s ease;
 }
 
 .navegacion a:hover,
@@ -147,7 +148,7 @@ a {
     cursor: pointer;
 }
 
-/* 3. PORTADA */
+/* 3. PORTADA PRINCIPAL */
 
 .hero {
     position: relative;
@@ -174,7 +175,9 @@ a {
     border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 50%;
     transform: translateY(-50%);
-    box-shadow: 0 0 0 28px rgba(255,255,255,.025), 0 0 0 58px rgba(255,255,255,.02);
+    box-shadow:
+        0 0 0 28px rgba(255,255,255,.025),
+        0 0 0 58px rgba(255,255,255,.02);
 }
 
 .hero-contenido {
@@ -237,7 +240,7 @@ a {
     font-size: 13px;
     font-weight: 700;
     text-align: center;
-    transition: transform .25s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+    transition: all .25s ease;
 }
 
 .boton-principal {
@@ -277,7 +280,7 @@ a {
     transform: translateY(-3px);
 }
 
-/* 5. ENCABEZADOS DE SECCIÓN */
+/* 5. TÍTULOS DE SECCIÓN */
 
 .titulo-seccion {
     max-width: 780px;
@@ -479,7 +482,7 @@ a {
     color: var(--azul-medio);
     font-size: 12px;
     font-weight: 800;
-    transition: color .2s ease, gap .2s ease;
+    transition: color .2s ease;
 }
 
 .enlace-tarjeta:hover {
@@ -537,7 +540,7 @@ a {
     line-height: 1.85;
 }
 
-/* 10. FOOTER NEGRO */
+/* 10. PIE DE PÁGINA */
 
 .footer {
     position: relative;
@@ -601,7 +604,7 @@ a {
     border-radius: 50%;
     color: var(--blanco);
     background: #17283d;
-    transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    transition: all .25s ease;
 }
 
 .footer-iconos a {
@@ -653,7 +656,7 @@ a {
     font-weight: 600;
     line-height: 1.5;
     text-align: center;
-    transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+    transition: all .25s ease;
 }
 
 .footer-boton i {
@@ -713,12 +716,13 @@ a {
 /* 12. TABLETAS */
 
 @media (max-width: 1100px) {
+
     .navegacion {
         gap: 2px;
     }
 
     .navegacion a {
-        padding: 8px 8px;
+        padding: 8px;
         font-size: 10.5px;
     }
 
@@ -734,6 +738,7 @@ a {
 /* 13. TABLETAS PEQUEÑAS Y MÓVILES */
 
 @media (max-width: 850px) {
+
     html {
         scroll-padding-top: 85px;
     }
@@ -826,6 +831,7 @@ a {
 /* 14. CELULARES */
 
 @media (max-width: 600px) {
+
     .contenedor {
         width: 90%;
     }
@@ -927,6 +933,7 @@ a {
 /* 15. PANTALLAS MUY PEQUEÑAS */
 
 @media (max-width: 380px) {
+
     .logo-institucional img {
         width: 165px;
     }
@@ -944,6 +951,7 @@ a {
 /* 16. REDUCCIÓN DE MOVIMIENTO */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

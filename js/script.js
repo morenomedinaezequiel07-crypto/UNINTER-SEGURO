@@ -1,24 +1,32 @@
+document.addEventListener("DOMContentLoaded", function () {
 
-// =====================================
-// MENÚ DE NAVEGACIÓN RESPONSIVE
-// =====================================
+    const botonMenu = document.getElementById("menu-toggle");
+    const navegacion = document.getElementById("navegacion");
 
-const botonMenu = document.getElementById("menu-toggle");
-const navegacion = document.getElementById("navegacion");
+    if (!botonMenu || !navegacion) {
+        return;
+    }
 
-if (botonMenu && navegacion) {
-
+    // Abrir y cerrar el menú
     botonMenu.addEventListener("click", function () {
 
-        const abierto = navegacion.classList.toggle("mostrar");
+        navegacion.classList.toggle("mostrar");
 
-        botonMenu.setAttribute("aria-expanded", abierto);
+        const menuAbierto = navegacion.classList.contains("mostrar");
+
+        botonMenu.setAttribute("aria-expanded", menuAbierto);
+
+        botonMenu.setAttribute(
+            "aria-label",
+            menuAbierto ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+        );
+
+        botonMenu.innerHTML = menuAbierto ? "✕" : "☰";
 
     });
 
-    const enlaces = navegacion.querySelectorAll("a");
-
-    enlaces.forEach(function (enlace) {
+    // Cerrar el menú al seleccionar una opción
+    navegacion.querySelectorAll("a").forEach(function (enlace) {
 
         enlace.addEventListener("click", function () {
 
@@ -26,8 +34,38 @@ if (botonMenu && navegacion) {
 
             botonMenu.setAttribute("aria-expanded", "false");
 
+            botonMenu.setAttribute(
+                "aria-label",
+                "Abrir menú de navegación"
+            );
+
+            botonMenu.innerHTML = "☰";
+
         });
 
     });
 
-}
+    // Cerrar el menú al hacer clic fuera de él
+    document.addEventListener("click", function (evento) {
+
+        if (
+            !navegacion.contains(evento.target) &&
+            !botonMenu.contains(evento.target)
+        ) {
+
+            navegacion.classList.remove("mostrar");
+
+            botonMenu.setAttribute("aria-expanded", "false");
+
+            botonMenu.setAttribute(
+                "aria-label",
+                "Abrir menú de navegación"
+            );
+
+            botonMenu.innerHTML = "☰";
+
+        }
+
+    });
+
+});
