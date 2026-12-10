@@ -1,0 +1,17 @@
+UNINTER SEGURO — sitio web inicial
+
+Archivos:
+- index.html: estructura y contenido.
+- styles.css: diseño adaptable a celulares, tabletas y computadoras.
+- script.js: menú móvil.
+- assets/shield.svg: icono vectorial de la identidad visual.
+
+Para verlo:
+1. Descomprime el ZIP.
+2. Abre index.html en un navegador.
+3. Para editarlo, abre la carpeta completa en Visual Studio Code.
+
+Importante:
+El directorio institucional está pendiente de validación. Antes de publicar,
+confirma con UNINTER los contactos, áreas responsables, canales de reporte,
+rutas y protocolos. Este material es preventivo y no sustituye procedimientos oficiales.
